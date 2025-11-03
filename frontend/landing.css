@@ -1,0 +1,174 @@
+/* 🌍 Reset and Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f7f9fb;
+  color: #222;
+  overflow-x: hidden;
+}
+
+/* 🧭 Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+}
+
+.brand {
+  font-size: 1.5rem;
+  background: linear-gradient(135deg, #ff9a00, #ff4d00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+/* 🔘 Buttons */
+.nav-right {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-btn {
+  text-decoration: none;
+  padding: 8px 20px;
+  border-radius: 25px;
+  font-weight: 500;
+  background: transparent;
+  color: #ff4d00;
+  border: 2px solid #ff4d00;
+  transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+  background: #ff4d00;
+  color: #fff;
+}
+
+.signup {
+  background: #ff4d00;
+  color: #fff;
+}
+
+.signup:hover {
+  background: #ff6a1a;
+}
+
+/* 🌅 Hero Section */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 140px 80px 60px;
+  min-height: 100vh;
+  background: linear-gradient(to right, #fff 50%, #ffefdb 50%);
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 520px;
+  animation: fadeInUp 1.2s ease;
+}
+
+.hero-content h2 {
+  font-size: 2.8rem;
+  color: #222;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.explore-btn {
+  background: linear-gradient(135deg, #ff9a00, #ff4d00);
+  border: none;
+  padding: 12px 30px;
+  color: white;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(255, 100, 0, 0.3);
+  text-decoration: none;
+}
+
+.explore-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(255, 100, 0, 0.5);
+}
+
+/* 🏞️ Images Section */
+.hero-images {
+  flex: 1;
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.hero-images img {
+  width: 180px;
+  height: 180px;
+  border-radius: 16px;
+  object-fit: cover;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hero-images img:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ✨ Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 Responsive */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    background: #fff;
+    padding: 120px 20px 40px;
+  }
+
+  .hero-images {
+    margin-top: 40px;
+  }
+}

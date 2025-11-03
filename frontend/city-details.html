@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>City Details — Tourist Guide</title>
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="city-details.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 id="cityName">City Details</h1>
+  </header>
+
+  <!-- 🧭 Tabs -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="attractions">Tourist Attractions</button>
+    <button class="tab-btn" data-tab="hotels">Hotels</button>
+    <button class="tab-btn" data-tab="religiousSites">Religious Sites</button>
+  </nav>
+
+  <!-- 📦 Tab Content -->
+  <main class="tab-content" id="tabContent">
+    <p>Loading...</p>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const cityId = params.get("cityId");
+    const cityNameEl = document.getElementById("cityName");
+    const tabContent = document.getElementById("tabContent");
+    const tabs = document.querySelectorAll(".tab-btn");
+
+    let cityData = null;
+
+    async function loadCityDetails() {
+      try {
+        const res = await fetch(`http://localhost:8080/api/city-details/${cityId}`);
+        if (!res.ok) throw new Error("Failed to load city details");
+        cityData = await res.json();
+
+        // 🏙 Set city name
+        cityNameEl.textContent = cityData.city.name || "City Details";
+
+        // Load default tab (Tourist Attractions)
+        renderTab("attractions");
+      } catch (err) {
+        console.error(err);
+        tabContent.innerHTML = `<p>Error loading city details.</p>`;
+      }
+    }
+
+    function renderTab(tabType) {
+      if (!cityData) return;
+      let items = [];
+      let type = "";
+
+      if (tabType === "attractions") 
+      {
+        type = "attraction";
+        items = cityData.touristAttractions;
+      }
+      else if (tabType === "hotels") {
+        type = "hotel";
+        items = cityData.hotels;
+      }
+      else if (tabType === "religiousSites"){
+        type = "religious";
+       items = cityData.religiousSites;
+      }
+      if (!items || items.length === 0) {
+        tabContent.innerHTML = `<p>No ${tabType} found for this city.</p>`;
+        return;
+      }
+      console.log(items);
+      tabContent.innerHTML = items.map(item => `
+        <div class="card" onclick="location.href='place-details.html?type=${type}&id=${item.id}'">
+          <img src="${item.imageUrl}" alt="${item.name}" class="card-img" />
+          <div class="card-content">
+            <h2>${item.name}</h2>
+            <p>${item.description || ''}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 🔄 Handle tab switching
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderTab(tab.dataset.tab);
+      });
+    });
+
+    // Load data on page start
+    loadCityDetails();
+  </script>
+</body>
+</html>

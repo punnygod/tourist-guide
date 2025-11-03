@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Place Details — Tourist Guide</title>
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="place-details.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 id="placeName">Loading...</h1>
+  </header>
+
+  <main class="details-container">
+    <img id="placeImage" class="place-img" alt="Place Image" />
+    <p id="placeDescription" class="place-description"></p>
+
+    <section class="rating-summary" id="ratingSummary">
+      <h2>⭐ Overall Rating</h2>
+      <p id="avgRating">Calculating...</p>
+    </section>
+
+    <section class="reviews-section">
+      <h2>Reviews</h2>
+      <div id="reviewsList">Loading reviews...</div>
+
+      <div class="add-review">
+        <h3>Add Your Review</h3>
+        <input type="text" id="reviewerName" placeholder="Your Name (optional)" />
+        <input type="number" id="reviewRating" min="1" max="5" placeholder="Rating (1–5)" />
+        <textarea id="reviewComment" placeholder="Write your comment..."></textarea>
+        <button id="submitReviewBtn">Submit Review</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const type = params.get("type");
+    const id = params.get("id");
+
+    const nameEl = document.getElementById("placeName");
+    const imgEl = document.getElementById("placeImage");
+    const descEl = document.getElementById("placeDescription");
+    const reviewsList = document.getElementById("reviewsList");
+    const avgRatingEl = document.getElementById("avgRating");
+
+    async function loadPlaceDetails() {
+      const res = await fetch(`http://localhost:8080/api/places/${type}/${id}`);
+      const data = await res.json();
+
+      nameEl.textContent = data.name;
+      imgEl.src = data.imageUrl;
+      descEl.textContent = data.detailedDescription || "No description available.";
+    }
+
+    async function loadReviews() {
+      const res = await fetch(`http://localhost:8080/api/reviews/${type}/${id}`);
+      const reviews = await res.json();
+
+      if (reviews.length === 0) {
+        reviewsList.innerHTML = "<p>No reviews yet. Be the first!</p>";
+        avgRatingEl.textContent = "No ratings yet.";
+        return;
+      }
+
+      // Calculate average rating
+      const avg = (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1);
+      avgRatingEl.textContent = `${avg} / 5 (${reviews.length} reviews)`;
+
+      // Render reviews
+      reviewsList.innerHTML = reviews.map(r => `
+        <div class="review-card">
+          <p><strong>${r.userName || 'Anonymous'}</strong> ⭐ ${r.rating}/5</p>
+          <p>${r.comment}</p>
+        </div>
+      `).join('');
+    }
+
+    async function submitReview() {
+      const userName = document.getElementById("reviewerName").value;
+      const rating = parseInt(document.getElementById("reviewRating").value);
+      const comment = document.getElementById("reviewComment").value;
+
+      if (!rating || rating < 1 || rating > 5 || !comment.trim()) {
+        alert("Please provide a valid rating (1–5) and comment.");
+        return;
+      }
+
+      await fetch("http://localhost:8080/api/reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ entityType: type, entityId: id, userName, rating, comment })
+      });
+
+      document.getElementById("reviewerName").value = "";
+      document.getElementById("reviewRating").value = "";
+      document.getElementById("reviewComment").value = "";
+
+      loadReviews();
+    }
+
+    document.getElementById("submitReviewBtn").addEventListener("click", submitReview);
+
+    loadPlaceDetails();
+    loadReviews();
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cities — Tourist Guide</title>
+  <link rel="stylesheet" href="home.css" /> <!-- reuse global styles -->
+  <link rel="stylesheet" href="cities.css" /> <!-- cities-specific styles -->
+</head>
+<body>
+  <header class="header">
+    <h1>Explore Cities</h1>
+  </header>
+
+  <main class="home-container" id="citiesContainer">
+    <!-- City cards will be inserted here -->
+  </main>
+
+  <script>
+    const container = document.getElementById("citiesContainer");
+    const params = new URLSearchParams(window.location.search);
+    const stateId = params.get("stateId");
+    function openCityDetails(cityId, cityName) {
+  // You can pass city name if you want, but only ID is needed
+        window.location.href = `city-details.html?cityId=${cityId}`;
+    }
+
+    fetch(`http://localhost:8080/api/cities/${stateId}`)
+      .then(res => res.json())
+      .then(cities => {
+        container.innerHTML = cities.map(city => `
+          <div class="card" onclick="openCityDetails(${city.id}, '${city.name}')"">
+            <img src="${city.imageUrl}" alt="${city.name}" class="card-img" />
+            <div class="card-content">
+              <h2>${city.name}</h2>
+              <p>${city.description}</p>
+              <button class="explore-btn">Explore ${city.name}</button>
+            </div>
+          </div>
+        `).join('');
+      })
+      .catch(err => console.error('Error loading cities:', err));
+  </script>
+</body>
+</html>

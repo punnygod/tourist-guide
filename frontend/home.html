@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tourist Guide — Home</title>
+  <link rel="stylesheet" href="home.css" />
+</head>
+<body>
+  <!-- 🌄 Background -->
+  <div class="background"></div>
+
+  <!-- 🧭 Header -->
+  <header class="app-header">
+    <h2>Tourist Guide</h2>
+  </header>
+
+  <!-- 🏔️ Dynamic State Cards -->
+  <main class="home-container">
+    <div class="card-container" id="state-container">
+      <!-- State cards will be dynamically inserted here -->
+    </div>
+  </main>
+
+ <script>
+  document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("state-container");
+
+    try {
+      const response = await fetch("http://localhost:8080/api/states?includeInactive=true");
+      if (!response.ok) throw new Error("Failed to fetch states");
+
+      const states = await response.json();
+
+      container.innerHTML = "";
+
+      states.forEach((state) => {
+        const card = document.createElement("div");
+        card.classList.add("card");
+
+        const isActive = state.active;
+
+        card.innerHTML = `
+          <img src="${state.image}" alt="${state.name}" class="card-img" />
+          <div class="card-content">
+            <h1>${state.title}</h1>
+            <p>${state.description}</p>
+            ${
+              isActive
+                ? `<button class="explore-btn" data-id="${state.id}">
+                    Explore ${state.name}
+                   </button>`
+                : `<button class="explore-btn inactive" disabled>
+                    Coming Soon
+                   </button>`
+            }
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      // 🌐 Add click listener to Explore buttons
+      container.addEventListener("click", (e) => {
+        if (e.target.classList.contains("explore-btn") && !e.target.disabled) {
+          const stateId = e.target.getAttribute("data-id");
+          window.location.href = `cities.html?stateId=${stateId}`;
+        }
+      });
+
+    } catch (error) {
+      console.error("Error loading states:", error);
+      container.innerHTML = "<p>Failed to load states.</p>";
+    }
+  });
+</script>
+
+</body>
+</html>
+

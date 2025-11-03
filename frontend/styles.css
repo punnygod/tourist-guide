@@ -1,0 +1,133 @@
+:root {
+  --bg: #eaf6ff;
+  --card: rgba(255, 255, 255, 0.9);
+  --accent: #008cba;
+  --accent-dark: #0076a1;
+  --muted: #5b5b5b;
+  --text-dark: #222;
+  --shadow: rgba(0, 0, 0, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: "Poppins", "Inter", system-ui, Arial, sans-serif;
+  background: linear-gradient(
+      rgba(0, 0, 0, 0.3),
+      rgba(0, 0, 0, 0.3)
+    ),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1470&q=80")
+      no-repeat center center/cover;
+  color: var(--text-dark);
+}
+
+/* Centering */
+.login-container {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Card */
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  padding: 32px 28px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px var(--shadow);
+  backdrop-filter: blur(10px);
+  text-align: center;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Title */
+h1 {
+  margin: 0 0 18px;
+  font-size: 26px;
+  color: var(--accent-dark);
+  letter-spacing: 1px;
+}
+
+/* Fields */
+.field {
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #d6d9e6;
+  outline: none;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+input:focus {
+  box-shadow: 0 0 0 4px rgba(0, 140, 186, 0.15);
+  border-color: var(--accent);
+  background: #fff;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-2px);
+}
+
+/* Error */
+.error {
+  color: #b91c1c;
+  font-size: 13px;
+  min-height: 18px;
+  margin-top: 6px;
+}
+
+/* Subtle entrance animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 20px;
+  }
+}
